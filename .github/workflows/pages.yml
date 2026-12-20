@@ -56,7 +56,7 @@ jobs:
           key: live-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
       - run: npm run build
         env:
-          PAGES_BASE_PATH: /winterhacks
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hawa-check/out

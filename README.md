@@ -6,7 +6,7 @@ Is the air safe for outdoor sport right now, at the sports complexes near you, a
 
 Built for WeMakeDevs × AWS WinterHacks (Dec 17–20, 2026), idea card *Clear Air Window*.
 
-- **Live preview:** https://rudrakshsoni-dev.github.io/winterhacks/ — "Live" is an all-India snapshot refreshed hourly at build time; "Smog night" replays the recorded night of 19 Dec 2026.
+- **Live preview:** https://rudrakshsoni-dev.github.io/hawa-check/ — "Live" is an all-India snapshot refreshed hourly at build time; "Smog night" replays the recorded night of 19 Dec 2026.
 - **Demo video:** [`demo-video/hawa-check-demo.mp4`](demo-video/hawa-check-demo.mp4)
 
 ## Repository

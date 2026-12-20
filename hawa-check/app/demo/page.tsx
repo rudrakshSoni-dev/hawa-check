@@ -10,7 +10,7 @@ import { Kicker } from '../components/Planner';
 const LIVE_APP_URL: string = '';
 /** Demo video as an embeddable URL, e.g. https://www.youtube.com/embed/<id>. */
 const DEMO_VIDEO_URL: string = '';
-const GITHUB_URL = 'https://github.com/rudrakshSoni-dev/winterhacks';
+const GITHUB_URL = 'https://github.com/rudrakshSoni-dev/hawa-check';
 
 export const metadata: Metadata = {
   title: 'Hawa Check · about & demo',
