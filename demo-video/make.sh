@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds hawa-check-demo.mp4.
 #   ./make.sh            render video + audio and mux (uses the existing site recording)
-#   ./make.sh --record   re-record the site first (needs `npm run dev` on :3123 in ../clear-air-window)
+#   ./make.sh --record   re-record the site first (needs `npm run dev` on :3123 in ../hawa-check)
 #   ./make.sh --audio    only redo audio + mux (e.g. after adding the music file)
 # Music: drop the track at assets/pump_it.mp3 (or .m4a/.wav). MUSIC_START=seconds into the track to begin from.
 set -euo pipefail

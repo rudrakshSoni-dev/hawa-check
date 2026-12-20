@@ -36,7 +36,7 @@ A map of India showing **2,532 stadiums and sports centres** (from OpenStreetMap
 
 ## How it handles the hard part
 
-The estimate follows the geolocation method of [HazeBusters](https://github.com/ASR222/hazebusters) (`backend/src/air/combine.py`), with a plausible range added on top so places can be compared honestly.
+The estimate follows the geolocation method of [HazeBusters](https://github.com/ASR222/hazebusters) ([`backend/src/air/combine.py`](https://github.com/ASR222/hazebusters/blob/main/backend/src/air/combine.py)), with a plausible range added on top so places can be compared honestly.
 
 1. **Measured** if the nearest station within **25 km** reported less than **3 h** ago. Its reading is the air right now. For the hours ahead it carries how far off the corrected forecast (below) was when it reported, fading with an 8 h e-folding time and capped at 3× either way, and its range widens from the station's toward the forecast's as it fades. HazeBusters uses the raw CAMS forecast after a measured hour; we don't, because that made a complex with a station next door look about 25% cleaner than an identical one without, just for having the station.
 2. **Modelled** otherwise, and the baseline for every hour a station doesn't set, at every complex: the CAMS forecast with PM2.5 and PM10 **scaled ×1.25**, because HazeBusters found CAMS daily PM2.5 ran at a median 0.78× (Delhi), 0.79× (Hyderabad) and 0.81× (Patna) of ground stations in 2023–24. Applying the same factor to PM10 is their assumption, and ours.
@@ -136,7 +136,7 @@ Runs within the AWS Free Tier: ~1,450 scheduled ingest runs/month, small gzipped
 
 ## Credits
 
-- **HazeBusters** (github.com/ASR222/hazebusters, AGPL-3.0): the estimation method (nearest station within 25 km and under 3 h old, else CAMS ×1.25), the band-agreement confidence rule, the CPCB-style PM2.5/PM10 AQI, and the CAMS-vs-station validation behind the ×1.25.
+- **[HazeBusters](https://github.com/ASR222/hazebusters)** (AGPL-3.0): the estimation method (nearest station within 25 km and under 3 h old, else CAMS ×1.25), the band-agreement confidence rule, the CPCB-style PM2.5/PM10 AQI, and the CAMS-vs-station validation behind the ×1.25.
 
 ## AI tools used
 

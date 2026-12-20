@@ -34,7 +34,7 @@ await page.waitForTimeout(3000);
 await page.evaluate(() => history.replaceState(null, '', location.pathname));
 await page.reload({ waitUntil: 'networkidle' });
 await page.addStyleTag({ content: 'nextjs-portal{display:none!important} ::-webkit-scrollbar{display:none}' });
-// Local dev: "Live" = fixtures/live-snapshot.json (see clear-air-window/app/lib/api.ts)
+// Local dev: "Live" = fixtures/live-snapshot.json (see hawa-check/app/lib/api.ts)
 await page.getByRole('button', { name: /^.?\s*Live$/ }).click();
 await page.getByText(/Data as of/).waitFor({ timeout: 30000 });
 await page.waitForTimeout(2500); // tiles + mascot settle

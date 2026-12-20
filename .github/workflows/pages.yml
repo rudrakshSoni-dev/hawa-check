@@ -23,21 +23,21 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: clear-air-window
+        working-directory: hawa-check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: clear-air-window/package-lock.json
+          cache-dependency-path: hawa-check/package-lock.json
       - run: npm ci
       - run: npm test
       # The last good snapshot: its forecasts are reused while fresh, and if OpenAQ/Open-Meteo
       # fail it is what gets deployed. With no snapshot at all, "Live" falls back to the replay.
       - uses: actions/cache/restore@v4
         with:
-          path: clear-air-window/fixtures/live-snapshot.json
+          path: hawa-check/fixtures/live-snapshot.json
           key: live-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: live-snapshot-
       - name: Take live snapshot
@@ -49,17 +49,17 @@ jobs:
           PREVIOUS_SNAPSHOT=fixtures/live-snapshot.json npx tsx scripts/snapshot.mts fixtures/live-snapshot.json
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
-      - if: steps.snapshot.outcome == 'success' && hashFiles('clear-air-window/fixtures/live-snapshot.json') != ''
+      - if: steps.snapshot.outcome == 'success' && hashFiles('hawa-check/fixtures/live-snapshot.json') != ''
         uses: actions/cache/save@v4
         with:
-          path: clear-air-window/fixtures/live-snapshot.json
+          path: hawa-check/fixtures/live-snapshot.json
           key: live-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
       - run: npm run build
         env:
           PAGES_BASE_PATH: /winterhacks
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: clear-air-window/out
+          path: hawa-check/out
 
   deploy:
     needs: build
